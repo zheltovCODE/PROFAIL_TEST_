@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ООО «АгроКом» — Логистика и перевозка</title>
+    <!-- Подключение премиальных шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Премиальная цветовая схема (Солидная и дорогая) */
+        :root {
+            --bg-main: #F4F5F4;         /* Светло-серый, почти белый фон */
+            --bg-card: #FFFFFF;         /* Чисто белый для карточек */
+            --primary-dark: #162420;    /* Глубокий графитово-зеленый (основной солидный цвет) */
+            --primary-light: #2A4037;   /* Светлый оттенок графитового */
+            --accent-gold: #C6A87C;     /* Приглушенное золото / бронза для акцентов */
+            --text-main: #222222;       /* Основной текст */
+            --text-muted: #666666;      /* Второстепенный текст */
+            --border-color: #E2E4E2;    /* Цвет тонких границ */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Утилита для копирования */
+        .copyable {
+            cursor: pointer;
+            user-select: all;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+        .copyable:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Навигация */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Главный экран (Hero Section) */
+        .hero {
+            position: relative;
+            height: 80vh;
+            background: linear-gradient(rgba(22, 36, 32, 0.85), rgba(22, 36, 32, 0.7)), 
+                        url('https://images.unsplash.com/photo-1586864387789-628af9feed72?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--bg-card);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            max-width: 900px;
+            letter-spacing: 1px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin-bottom: 3rem;
+            font-weight: 300;
+            color: #E0E0E0;
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 3rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-dark);
+            background-color: var(--accent-gold);
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+
+        .btn:hover {
+            background-color: #D4B88D;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Секция "Основная информация" */
+        .info-section {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 4rem;
+            font-size: 1.05rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2.5rem;
+        }
+
+        /* Карточки информации (Солидный дизайн) */
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        }
+
+        /* Шапки карточек с фоновыми изображениями */
+        .card-header {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem 2rem;
+        }
+
+        /* Темный градиент для читаемости заголовка поверх фото */
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to top, rgba(22, 36, 32, 0.95) 0%, rgba(22, 36, 32, 0.2) 100%);
+        }
+
+        /* Индивидуальные фоны для карточек */
+        .bg-company {
+            background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop');
+        }
+        .bg-truck {
+            /* Изображение белого европейского тягача */
+            background-image: url('https://images.unsplash.com/photo-1583423230902-b653af6798e6?q=80&w=800&auto=format&fit=crop');
+        }
+        .bg-trailer {
+            /* Изображение, стилизованное под ярко-зеленый прицеп через CSS overlay */
+            background-image: linear-gradient(rgba(42, 160, 70, 0.4), rgba(42, 160, 70, 0.4)), url('https://images.unsplash.com/photo-1602288636750-fb97f7fa203b?q=80&w=800&auto=format&fit=crop');
+        }
+        .bg-driver {
+            /* Дорога / руль */
+            background-image: url('https://images.unsplash.com/photo-1502877338535-766e1452684a?q=80&w=800&auto=format&fit=crop');
+        }
+
+        .card-header h3 {
+            position: relative;
+            color: var(--bg-card);
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin: 0;
+            z-index: 2;
+        }
+
+        .card-body {
+            padding: 2rem;
+            flex-grow: 1;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.9rem 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        .data-row:last-child {
+            border-bottom: none;
+        }
+
+        .data-label {
+            color: var(--text-muted);
+            width: 45%;
+            flex-shrink: 0;
+            padding-right: 15px;
+        }
+
+        .data-value {
+            color: var(--text-main);
+            text-align: right;
+            width: 55%;
+            word-wrap: break-word;
+        }
+
+        .data-full-row {
+            flex-direction: column;
+            gap: 8px;
+        }
+        .data-full-row .data-value {
+            width: 100%;
+            text-align: left;
+        }
+
+        /* Блок отслеживания */
+        .tracking-banner {
+            background: var(--primary-dark);
+            border-radius: 6px;
+            padding: 4rem 3rem;
+            text-align: center;
+            margin-top: 5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(22, 36, 32, 0.15);
+        }
+
+        .tracking-banner::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background-color: var(--accent-gold);
+        }
+
+        .tracking-banner h3 {
+            color: var(--bg-card);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .tracking-banner p {
+            color: #B0B8B4;
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Контакты */
+        .contacts {
+            background-color: var(--bg-card);
+            padding: 6rem 5%;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .contacts-wrapper {
+            max-width: 900px;
+            margin: 3rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-item {
+            padding: 2.5rem;
+            background: var(--bg-main);
+            border-radius: 6px;
+            border-left: 3px solid var(--accent-gold);
+            text-align: left;
+        }
+
+        .contact-item h4 {
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-item p {
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        .contact-phone {
+            margin-top: 15px;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .contact-phone a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-phone a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Футер */
+        footer {
+            background-color: var(--primary-dark);
+            color: #8C9692;
+            text-align: center;
+            padding: 2.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Анимации */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .grid-container { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .nav-links { display: none; }
+            .grid-container { grid-template-columns: 1fr; }
+            .info-section { padding: 4rem 20px; }
+            .card-header { height: 120px; }
+            .data-row { flex-direction: column; gap: 4px; border-bottom: none; padding: 0.8rem 0; }
+            .data-row::after { content: ''; display: block; width: 100%; height: 1px; background: var(--border-color); margin-top: 8px; }
+            .data-label, .data-value { width: 100%; text-align: left; }
+            .contact-item { text-align: center; border-left: none; border-top: 3px solid var(--accent-gold); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <nav>
+        <a href="#" class="logo">Агро<span>Ком</span></a>
+        <ul class="nav-links">
+            <li><a href="#hero">Главная</a></li>
+            <li><a href="#info">Реквизиты и Транспорт</a></li>
+            <li><a href="#tracking">Отслеживание</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <!-- Главный экран -->
+    <section class="hero" id="hero">
+        <h1>Бережная перевозка скота по всей России</h1>
+        <p>Надежность в каждом километре.</p>
+        <a href="#info" class="btn">Информация для логистов</a>
+    </section>
+
+    <!-- Основная информация -->
+    <section class="info-section" id="info">
+        <h2 class="section-title">Данные для заявок и договоров</h2>
+        <p class="section-subtitle">Двойной клик по тексту для быстрого копирования реквизитов</p>
+
+        <div class="grid-container">
+            
+            <!-- Карточка: Реквизиты компании -->
+            <div class="card">
+                <div class="card-header bg-company">
+                    <h3>Реквизиты ООО «АгроКом»</h3>
+                </div>
+                <div class="card-body">
+                    <div class="data-row">
+                        <span class="data-label">ИНН / КПП</span>
+                        <span class="data-value copyable">7811805023 / 781601001</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">ОГРН</span>
+                        <span class="data-value copyable">1257800006243</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Регистрация</span>
+                        <span class="data-value copyable">28.01.2025 (МИФНС №15 по СПб)</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">ОКВЭД</span>
+                        <span class="data-value copyable">45.31.1</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">ОКПО</span>
+                        <span class="data-value copyable">85631819</span>
+                    </div>
+                    <div class="data-row data-full-row">
+                        <span class="data-label">Юридический адрес</span>
+                        <span class="data-value copyable">192102, г. Санкт-Петербург, МО Волковское, ул. Бухарестская, д. 32, лит. А, пом. 19Н/20Н/21Н/22Н</span>
+                    </div>
+                    <div class="data-row data-full-row">
+                        <span class="data-label">Фактический адрес</span>
+                        <span class="data-value copyable">603053, г. Н.Новгород, пр. Бусыгина, д.1 (КПП 525645001)</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Р/счет</span>
+                        <span class="data-value copyable">40702810010100133022</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Банк</span>
+                        <span class="data-value copyable">ПАО «Норвик банк» г.Москва</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">БИК / К/сч</span>
+                        <span class="data-value copyable">044525845 / 30101810745374525845</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Телефон</span>
+                        <span class="data-value copyable">8 (831) 220-96-20</span>
+                    </div>
+                    <div class="data-row data-full-row">
+                        <span class="data-label">Генеральный директор</span>
+                        <span class="data-value copyable">Федулкин Кирилл Сергеевич (на основании Устава)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка: Тягач -->
+            <div class="card">
+                <div class="card-header bg-truck">
+                    <h3>Тягач</h3>
+                </div>
+                <div class="card-body">
+                    <div class="data-row">
+                        <span class="data-label">Марка / Модель</span>
+                        <span class="data-value copyable">МАН 1932 / TGA 18.480 4X2 BLS</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Год выпуска</span>
+                        <span class="data-value copyable">2008</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Регистрационный номер</span>
+                        <span class="data-value copyable">В383АУ252</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Свидетельство ТС</span>
+                        <span class="data-value copyable">9977953112</span>
+                    </div>
+                    <div class="data-row data-full-row">
+                        <span class="data-label">VIN номер</span>
+                        <span class="data-value copyable">WMAH05ZZ08W120345</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Категория</span>
+                        <span class="data-value copyable">C</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка: Прицеп -->
+            <div class="card">
+                <div class="card-header bg-trailer">
+                    <h3>Прицеп</h3>
+                </div>
+                <div class="card-body">
+                    <div class="data-row">
+                        <span class="data-label">Марка / Модель</span>
+                        <span class="data-value copyable">STEHMANN / БЕЗ МОДЕЛИ 01133</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Год выпуска</span>
+                        <span class="data-value copyable">2007</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Регистрационный номер</span>
+                        <span class="data-value copyable">ЕО098852</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Свидетельство ТС</span>
+                        <span class="data-value copyable">9977953113</span>
+                    </div>
+                    <div class="data-row data-full-row">
+                        <span class="data-label">VIN номер</span>
+                        <span class="data-value copyable">W090113387GS52045</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Категория</span>
+                        <span class="data-value copyable">E</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка: Водитель -->
+            <div class="card">
+                <div class="card-header bg-driver">
+                    <h3>Водитель</h3>
+                </div>
+                <div class="card-body">
+                    <div class="data-row">
+                        <span class="data-label">ФИО</span>
+                        <span class="data-value copyable">Юсупов Тахир Ахатович</span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">Контактный телефон</span>
+                        <span class="data-value copyable">+7 (920) 070-48-88</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Секция GPS -->
+        <div class="tracking-banner" id="tracking">
+            <h3>Мониторинг транспорта (GPS)</h3>
+            <p>Система спутникового отслеживания GlonassSoft в режиме реального времени</p>
+            <a href="https://regions.glonasssoft.ru/client.html" target="_blank" class="btn">Перейти к отслеживанию</a>
+        </div>
+    </section>
+
+    <!-- Секция Контактов -->
+    <section class="contacts" id="contacts">
+        <h2 class="section-title">Контактная информация</h2>
+        <div class="contacts-wrapper">
+            <div class="contact-item">
+                <h4>Режим работы</h4>
+                <p>Круглосуточно (24/7)</p>
+                <p style="margin-top: 10px; font-size: 0.95rem; color: var(--text-muted);">Без перерывов и выходных</p>
+            </div>
+            
+            <div class="contact-item">
+                <h4>Руководитель направления</h4>
+                <p>Желтов Артём Сергеевич</p>
+                <div class="contact-phone">
+                    <a href="tel:+79200549980">+7 (920) 054-99-80</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <p>&copy; 2025 ООО «АгроКом». Все права защищены.</p>
+    </footer>
+
+</body>
+</html>
